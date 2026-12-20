@@ -26,3 +26,16 @@ The CRM UI is served by Apps Script HTML Service. GitHub Pages must not host aut
 - Sessions expire after up to six hours; deactivation and role changes are checked on every API call.
 - The previous localStorage CRM is disabled at /crm/. Its local browser data is not migrated automatically.
 - This first secure cut does not yet include WhatsApp Business Platform integration or detailed activity UI. Apps Script and Sheets are appropriate for a modest team; add concurrency controls, audit retention and tested backups before scaling.
+
+
+## Master database structure (15 tabs)
+The backend provisions these master tabs in the private Google spreadsheet: Users, Projects, Leads, Activities, FollowupCadence, Content, RateCards, Packages, FarmstayBookings, FarmPurchaseOpportunities, SiteVisits, Payments and Tasks. The supplied workbook also includes CONFIG and START_HERE guidance tabs.
+
+## Using the supplied master workbook
+1. Upload the Sampada Village CRM Master Database Template workbook to Google Drive and open it using Google Sheets.
+2. In Apps Script → Project Settings → Script properties, set CRM_SHEET_ID to the ID in the Google Sheets URL. Also set ADMIN_EMAIL and GOOGLE_CLIENT_ID.
+3. Run setupCrm(). It recognises the workbook's uppercase/underscore tab names, renames them to backend tab names, adds missing backend columns and maps the workbook's sample column names into CRM fields. Existing sample rows are preserved.
+4. Review and replace all SAMPLE_ records. Remove sample users and create real staff access through the ADMIN account. Sample rates and package values are not approved live prices.
+5. Keep the Google Sheet private to the Apps Script owner. Do not share the database directly with counsellors; the CRM serves role-filtered records.
+
+The bootstrap response now includes projects, rate cards, packages, cadence, bookings, opportunities, site visits, payments and tasks. The current UI still presents the core Leads, Content and Users panels; dedicated screens for the additional collections are the next UI development phase.
