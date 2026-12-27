@@ -1,21 +1,20 @@
 // Sampada Village — shared interactions
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Sampada arrival: a pair of traditional timber doors opening on entry
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Sampada arrival: a slow, photographic reveal using the original cottage image
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('sampada-arrival-seen')) {
+    sessionStorage.setItem('sampada-arrival-seen', '1');
     var arrival = document.createElement('div');
     arrival.className = 'village-arrival';
     arrival.setAttribute('aria-hidden', 'true');
-    arrival.innerHTML = '<div class="arrival-door arrival-door-left"><span class="arrival-grain"></span><span class="arrival-brass"></span></div><div class="arrival-door arrival-door-right"><span class="arrival-grain"></span><span class="arrival-brass"></span></div><div class="arrival-threshold"></div>';
+    arrival.innerHTML = '<div class="arrival-panel arrival-panel-left"></div><div class="arrival-panel arrival-panel-right"></div><div class="arrival-soft-light"></div>';
     document.body.appendChild(arrival);
     document.body.classList.add('arrival-in-progress');
+    window.setTimeout(function () { arrival.classList.add('doors-open'); }, 450);
     window.setTimeout(function () {
-      arrival.classList.add('doors-open');
       document.body.classList.remove('arrival-in-progress');
-    }, 180);
-    window.setTimeout(function () {
       if (arrival.parentNode) arrival.parentNode.removeChild(arrival);
-    }, 1900);
+    }, 4900);
   }
 
   // Sticky header solid state
