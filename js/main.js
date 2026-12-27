@@ -1,6 +1,23 @@
 // Sampada Village — shared interactions
 document.addEventListener('DOMContentLoaded', function () {
 
+  // Sampada arrival: a pair of traditional timber doors opening on entry
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var arrival = document.createElement('div');
+    arrival.className = 'village-arrival';
+    arrival.setAttribute('aria-hidden', 'true');
+    arrival.innerHTML = '<div class="arrival-door arrival-door-left"><span class="arrival-grain"></span><span class="arrival-brass"></span></div><div class="arrival-door arrival-door-right"><span class="arrival-grain"></span><span class="arrival-brass"></span></div><div class="arrival-threshold"></div>';
+    document.body.appendChild(arrival);
+    document.body.classList.add('arrival-in-progress');
+    window.setTimeout(function () {
+      arrival.classList.add('doors-open');
+      document.body.classList.remove('arrival-in-progress');
+    }, 180);
+    window.setTimeout(function () {
+      if (arrival.parentNode) arrival.parentNode.removeChild(arrival);
+    }, 1900);
+  }
+
   // Sticky header solid state
   var header = document.querySelector('.site-header');
   function onScroll() {
