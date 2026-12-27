@@ -1016,3 +1016,10 @@ form.enquiry button,.contact-card .btn{width:100%;justify-content:center}
 .sv-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 .sv-video-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.15rem;color:#f5f0e6;margin:.8rem 0}
 @media(max-width:700px){.sv-video-heading{display:block}.sv-video-heading>p{margin-top:1rem}.sv-video-grid{grid-template-columns:1fr;gap:1.2rem}.sv-video-feature-caption{display:block}.sv-video-feature-caption h3{margin-top:.45rem}}
+
+
+/* Sampada Village TV — horizontal video strip */
+.sv-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:start}
+.sv-video-card{min-width:0}
+.sv-video-card .sv-video-frame{aspect-ratio:16/9}
+@media(max-width:700px){.sv-video-grid{grid-template-columns:repeat(3,minmax(230px,1fr));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:1rem;-webkit-overflow-scrolling:touch}.sv-video-card{scroll-snap-align:start}}
