@@ -816,48 +816,41 @@ body.sv-luxe{background:#111914;color:#eee9dd;--night:#111914;--ink:#eee9dd;--pa
 @media(max-width:650px){.luxe-nearby{padding:90px 0}.nearby-feature{grid-template-columns:1fr}.nearby-feature>img{min-height:250px;height:280px}.nearby-grid{grid-template-columns:1fr}.nearby-card img{height:230px}}
 
 
-/* ---------- Sampada arrival: handcrafted double-door reveal ---------- */
+/* ---------- Sampada arrival: original cottage photograph, slow reveal ---------- */
 .village-arrival{
   position:fixed; inset:0; z-index:9999; display:grid; grid-template-columns:1fr 1fr;
-  overflow:hidden; pointer-events:none; perspective:1400px; background:#241711;
+  overflow:hidden; pointer-events:none; background:#172b25;
 }
-.arrival-door{
+.arrival-panel{
   position:relative; min-width:0; height:100%;
-  background:
-    radial-gradient(ellipse at 50% 45%, rgba(164,111,64,.2), transparent 58%),
-    repeating-linear-gradient(90deg, transparent 0 34px, rgba(15,8,4,.18) 35px 37px, transparent 38px 72px),
-    linear-gradient(90deg,#26170f 0%,#583923 18%,#3b2417 48%,#5b3b25 76%,#2a190f 100%);
-  border:clamp(8px,1.2vw,18px) solid #6b4930;
-  box-shadow:inset 0 0 0 3px rgba(196,151,94,.35), inset 0 0 55px rgba(0,0,0,.65);
-  transform-style:preserve-3d; transition:transform 1.45s cubic-bezier(.7,0,.2,1);
+  background-image:url('../images/cottage_exterior_sunny.jpg');
+  background-repeat:no-repeat; background-size:200% 100%;
+  will-change:transform; transition:transform 3.8s cubic-bezier(.22,.68,.18,1);
+  box-shadow:0 0 35px rgba(0,0,0,.22);
 }
-.arrival-door::before{
-  content:""; position:absolute; inset:7% 9%;
-  border:2px solid rgba(190,148,91,.55);
-  box-shadow:inset 0 0 0 7px rgba(25,14,8,.35), inset 0 0 0 9px rgba(190,148,91,.2);
+.arrival-panel-left{
+  background-position:left center; transform-origin:left center;
+  border-right:1px solid rgba(231,210,169,.22);
 }
-.arrival-door::after{
-  content:"SAMPADA"; position:absolute; top:50%; left:50%;
-  transform:translate(-50%,-50%); color:#d4b477; font:clamp(12px,1.5vw,20px) Georgia,serif;
-  letter-spacing:.28em; text-shadow:0 2px 8px #160d08; opacity:.8;
+.arrival-panel-right{
+  background-position:right center; transform-origin:right center;
+  border-left:1px solid rgba(231,210,169,.22);
 }
-.arrival-door-left{ transform-origin:left center; }
-.arrival-door-right{ transform-origin:right center; }
-.arrival-grain{ position:absolute; inset:12% 15%; border:1px solid rgba(194,151,95,.24); }
-.arrival-brass{
-  position:absolute; top:50%; width:clamp(13px,1.5vw,20px); height:clamp(13px,1.5vw,20px);
-  border:3px solid #c7a15e; border-radius:50%; background:radial-gradient(circle at 35% 30%,#f0d99a,#88612d 70%);
-  box-shadow:0 2px 8px #100905;
+.arrival-soft-light{
+  position:absolute; inset:0; opacity:.0; pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(244,222,179,.13),transparent 68%);
+  transition:opacity 3.2s ease;
 }
-.arrival-door-left .arrival-brass{ right:8%; }
-.arrival-door-right .arrival-brass{ left:8%; }
-.arrival-threshold{
-  position:absolute; inset:0; opacity:0; background:radial-gradient(ellipse at center,rgba(237,184,102,.28),transparent 62%);
-  transition:opacity 1.1s ease .2s;
+.village-arrival.doors-open .arrival-panel-left{ transform:perspective(1800px) rotateY(-92deg); }
+.village-arrival.doors-open .arrival-panel-right{ transform:perspective(1800px) rotateY(92deg); }
+.village-arrival.doors-open .arrival-soft-light{ opacity:1; }
+body.arrival-in-progress{ overflow:hidden; }
+@media (max-width:700px){
+  .arrival-panel{ transition-duration:3.2s; }
+  .village-arrival.doors-open .arrival-panel-left{ transform:perspective(1200px) rotateY(-88deg); }
+  .village-arrival.doors-open .arrival-panel-right{ transform:perspective(1200px) rotateY(88deg); }
 }
-.village-arrival.doors-open .arrival-door-left{ transform:rotateY(-102deg); }
-.village-arrival.doors-open .arrival-door-right{ transform:rotateY(102deg); }
-.village-arrival.doors-open .arrival-threshold{ opacity:1; }
 @media (prefers-reduced-motion:reduce){
   .village-arrival{display:none!important;}
+  body.arrival-in-progress{overflow:auto;}
 }
