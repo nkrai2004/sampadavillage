@@ -60,6 +60,76 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLB(); });
   }
 
+
+  // Brijghat documentary slideshow — five real, openly licensed Wikimedia photographs
+  var riverShow = document.querySelector('[data-nearby-slideshow]');
+  if (riverShow) {
+    var slideImages = [
+      {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Clock_tower_and_ghat,_Garhmukteshwar.jpg?width=1600', alt:'Clock tower and Ganga ghat at Garhmukteshwar'},
+      {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Ganga_river_Brajghat.jpg?width=1600', alt:'Ganga river and railway bridge at Brijghat'},
+      {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat_02.jpg?width=1600', alt:'Brijghat and Garhmukteshwar riverfront'},
+      {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat_03.jpg?width=1600', alt:'Brijghat riverfront and ghats'},
+      {src:'https://commons.wikimedia.org/wiki/Special:FilePath/Brajghat,_Garhmukteshwar.jpg?width=1600', alt:'Brajghat on the bank of the Ganges'}
+    ];
+    var slides = riverShow.querySelectorAll('.nearby-slide');
+    var dots = riverShow.querySelectorAll('.slideshow-dots button');
+    var counter = riverShow.querySelector('.slideshow-counter');
+    var pause = riverShow.querySelector('.slideshow-pause');
+    var active = 0, paused = false, timer = null;
+    var preload = slideImages.map(function (item) {
+      var image = new Image();
+      image.src = item.src;
+      return image;
+    });
+    function showRiverSlide(next) {
+      var incoming = 1 - active;
+      var item = slideImages[next];
+      slides[incoming].src = item.src;
+      slides[incoming].alt = item.alt;
+      slides[incoming].setAttribute('aria-hidden', 'false');
+      slides[active].classList.remove('is-active');
+      slides[incoming].classList.add('is-active');
+      slides[active].setAttribute('aria-hidden', 'true');
+      active = incoming;
+      var index = slideImages.findIndex(function (entry) { return entry.src === item.src; });
+      if (counter) counter.textContent = String(index + 1).padStart(2, '0') + ' / 05';
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === index);
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      riverShow.dataset.currentSlide = String(index);
+    }
+    var currentIndex = 0;
+    function goToRiverSlide(index) {
+      currentIndex = (index + slideImages.length) % slideImages.length;
+      showRiverSlide(currentIndex);
+    }
+    function stopRiverTimer() { if (timer) window.clearInterval(timer); timer = null; }
+    function startRiverTimer() {
+      stopRiverTimer();
+      if (!paused) timer = window.setInterval(function () {
+        currentIndex = (currentIndex + 1) % slideImages.length;
+        goToRiverSlide(currentIndex);
+      }, 4000);
+    }
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { goToRiverSlide(i); startRiverTimer(); });
+    });
+    if (pause) pause.addEventListener('click', function () {
+      paused = !paused;
+      pause.textContent = paused ? '▶' : 'Ⅱ';
+      pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      pause.title = paused ? 'Play slideshow' : 'Pause slideshow';
+      if (paused) stopRiverTimer(); else startRiverTimer();
+    });
+    riverShow.addEventListener('mouseenter', stopRiverTimer);
+    riverShow.addEventListener('mouseleave', startRiverTimer);
+    riverShow.addEventListener('focusin', stopRiverTimer);
+    riverShow.addEventListener('focusout', startRiverTimer);
+    startRiverTimer();
+  }
+
   // Footer year
   var y = document.querySelector('#year');
   if (y) y.textContent = new Date().getFullYear();
