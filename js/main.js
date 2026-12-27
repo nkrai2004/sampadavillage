@@ -1,22 +1,6 @@
 // Sampada Village — shared interactions
 document.addEventListener('DOMContentLoaded', function () {
 
-  // Sampada arrival: a slow, photographic reveal using the original cottage image
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('sampada-arrival-seen')) {
-    sessionStorage.setItem('sampada-arrival-seen', '1');
-    var arrival = document.createElement('div');
-    arrival.className = 'village-arrival';
-    arrival.setAttribute('aria-hidden', 'true');
-    arrival.innerHTML = '<div class="arrival-panel arrival-panel-left"></div><div class="arrival-panel arrival-panel-right"></div><div class="arrival-soft-light"></div>';
-    document.body.appendChild(arrival);
-    document.body.classList.add('arrival-in-progress');
-    window.setTimeout(function () { arrival.classList.add('doors-open'); }, 450);
-    window.setTimeout(function () {
-      document.body.classList.remove('arrival-in-progress');
-      if (arrival.parentNode) arrival.parentNode.removeChild(arrival);
-    }, 4900);
-  }
-
   // Sticky header solid state
   var header = document.querySelector('.site-header');
   function onScroll() {
