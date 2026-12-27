@@ -13,10 +13,42 @@
 
 .pricing-section{max-width:1100px;margin:0 auto 70px;padding:0 20px}.pricing-heading{text-align:center;margin:0 auto 28px;max-width:680px}.pricing-heading .eyebrow{color:var(--gold)}.pricing-heading h2{font:normal clamp(28px,4vw,40px) Georgia,serif;color:var(--green);margin:8px 0}.pricing-heading p{color:var(--muted);font-size:13px}.package-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.package{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 8px 28px #172f2409}.package img{display:block;width:100%;height:190px;object-fit:cover}.package-body{padding:22px}.package-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#8b754b;font-weight:700}.package h3{font:normal 23px Georgia,serif;color:var(--green);margin:7px 0}.package-price{font:normal 32px Georgia,serif;color:var(--green);margin:10px 0 0}.package-price small{font:12px system-ui;color:var(--muted)}.package-sub{font-size:11px;color:var(--muted);margin:0 0 14px}.package ul{padding:0;margin:15px 0 0;list-style:none}.package li{padding:8px 0;border-top:1px solid var(--line);font-size:12px;color:#526158}.package li:before{content:'✓';color:var(--gold);font-weight:700;margin-right:9px}.pricing-footnote{font-size:11px;line-height:1.7;color:var(--muted);text-align:center;max-width:780px;margin:20px auto 0}
 @media(max-width:760px){.package-grid{grid-template-columns:1fr}.package img{height:180px}.pricing-section{margin-bottom:45px}}
+
+/* Shared Sampada Village logo and navigation */
+.site-header{position:relative;z-index:600;background:rgba(13,59,57,.97);color:#f2fbf7;padding:12px clamp(20px,4vw,48px);box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.header-inner{max-width:1220px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px}
+.site-header .brand{display:flex;align-items:center;min-width:0}
+.site-header .logo-chip{height:44px;width:auto;max-width:min(48vw,190px);object-fit:contain;display:block;border-radius:8px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{color:#bfe9df;font-size:.86rem;font-weight:600;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#fff;border-color:#ffb92e}
+.nav-links .nav-cta{background:#0c7fa3;color:#fff!important;padding:10px 20px;border-radius:3px;border:0}
+.nav-links .nav-cta:hover{background:#0a6884}
+.lang-toggle{display:inline-flex;align-items:center;border:1px solid rgba(242,251,247,.3);border-radius:20px;padding:3px;gap:2px}
+.lang-toggle button{background:none;border:0;cursor:pointer;color:#bfe9df;font-weight:700;font-size:.74rem;padding:6px 12px;border-radius:16px;min-height:32px}
+.lang-toggle button.is-active{background:#ffb92e;color:#0d3b39}
+.menu-btn{display:none;background:rgba(10,24,17,.35);border:1px solid rgba(255,255,255,.22);border-radius:50%;width:46px;height:46px;position:relative;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn span,.menu-btn span:before,.menu-btn span:after{content:"";position:absolute;width:21px;height:2px;background:#f2fbf7;left:12px;top:21px}
+.menu-btn span:before{left:0;top:-7px}.menu-btn span:after{left:0;top:7px}
+@media(max-width:880px){.header-inner{gap:12px}.menu-btn{display:flex;z-index:610;flex:0 0 46px}.nav-links{position:fixed;inset:0 0 0 auto;width:min(88vw,380px);height:100vh;height:100dvh;padding:88px 28px 34px;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;background:rgba(15,31,23,.98);transform:translateX(105%);transition:transform .35s ease;box-shadow:-18px 0 50px rgba(0,0,0,.28)}.nav-links.open{transform:translateX(0)}.nav-links a{width:100%;min-height:46px;display:flex;align-items:center;font-size:1rem}.nav-links .nav-cta{justify-content:center;margin-top:8px}.nav-links .lang-toggle{align-self:flex-start;margin-top:14px}}
+@media(prefers-reduced-motion:reduce){.nav-links{transition:none}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="brand">Sampada Village<small>Retreat by the Ganges</small></div><a href="https://sampadavillage.com">Visit website ↗</a></header>
+<header class="site-header solid">
+  <div class="header-inner">
+    <a href="index.html" class="brand" aria-label="Sampada Village home"><img class="logo-chip" src="images/logo_chip.png" alt="Sampada Village"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">Our Story</a>
+      <a href="cottages.html">Cottages</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="book-your-stay.html" class="nav-cta active" aria-current="page">Book Your Stay</a>
+      <div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-lang="en" class="is-active">EN</button><button type="button" data-lang="hi">हिं</button></div>
+    </nav>
+  </div>
+</header>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Brijghat · Near the Ganges</div><h1>Make room for a slower kind of life.</h1><p>Tell us when you would like to visit Sampada Village. Our team will help you plan your family stay.</p></div></section>
 <main class="wrap"><div class="layout">
 <section class="panel"><h2>Book your stay</h2><p class="sub">Share your preferred dates and guest details. Our team will contact you to confirm availability.</p>
@@ -48,5 +80,9 @@
 const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById('arrival').min=localDate;document.getElementById('departure').min=localDate;
 document.getElementById('arrival').addEventListener('change',()=>{const d=document.getElementById('arrival').value;document.getElementById('departure').min=d;if(document.getElementById('departure').value&&document.getElementById('departure').value<=d)document.getElementById('departure').value='';});
 document.getElementById('stayForm').addEventListener('submit',e=>{e.preventDefault();const arrival=document.getElementById('arrival').value,departure=document.getElementById('departure').value;if(departure<=arrival){alert('Check-out date must be after check-in date.');return;}const val=id=>document.getElementById(id).value;const msg=['SAMPADA VILLAGE — BOOKING ENQUIRY','Name: '+val('name'),'Mobile: '+val('mobile'),'Email: '+(val('email')||'Not provided'),'Check-in: '+arrival,'Check-out: '+departure,'Adults: '+val('adults'),'Children: '+val('children'),'Cottages: '+val('rooms'),'Purpose: '+val('occasion'),'Notes: '+(val('message')||'None'),'Please confirm cottage availability and final tariff.'].join('\n');document.getElementById('success').style.display='block';window.open('https://wa.me/918745863882?text='+encodeURIComponent(msg),'_blank','noopener');});
+
+const menuButton=document.getElementById('menuBtn');
+const navigation=document.getElementById('navLinks');
+if(menuButton&&navigation){menuButton.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));menuButton.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation');});navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation');}));}
 </script>
 </body></html>
