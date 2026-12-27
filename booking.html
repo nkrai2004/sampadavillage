@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183d32">
+<title>Sampada Village | Booking CRM</title>
+<style>
+:root{--forest:#183d32;--forest2:#245343;--sage:#e9efe8;--ivory:#f8f7f1;--gold:#b79a62;--ink:#24332c;--muted:#77837b;--line:#e4e8e1;--white:#fff;--red:#a84b43}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{display:flex;min-height:100vh}.side{width:244px;background:var(--forest);color:#fff;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{padding:0 10px}.brand-mark{width:38px;height:38px;border:1px solid #a8bdad;border-radius:50%;display:grid;place-items:center;color:#d7c18e;font-family:Georgia,serif;font-size:20px}.brand h1{font:normal 20px Georgia,serif;letter-spacing:.3px;margin:12px 0 2px}.brand small{color:#b9c9be;letter-spacing:1.6px;text-transform:uppercase;font-size:9px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d1ddd4;text-align:left;padding:12px 13px;border-radius:9px;font:inherit;cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff17;color:#fff}.nav span{display:inline-block;width:27px;color:#c7b27e}.side-foot{margin-top:auto;color:#b9c9be;font-size:11px;padding:10px}
+main{flex:1;min-width:0;padding:30px clamp(18px,4vw,54px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700}.top h2{font:normal clamp(25px,3vw,34px) Georgia,serif;margin:5px 0}.top p{margin:0;color:var(--muted)}.user{border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 14px;color:var(--forest);font-size:12px}
+.notice{border:1px solid #e6d9b9;background:#fbf7eb;color:#67552e;padding:12px 15px;border-radius:10px;margin-bottom:22px;font-size:12px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 4px 18px #20372a08}.metric-label{color:var(--muted);font-size:12px}.metric{font:normal 29px Georgia,serif;color:var(--forest);margin:8px 0 2px}.metric-sub{font-size:11px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px}.section-head h3{font:normal 21px Georgia,serif;margin:0}.btn{border:0;border-radius:8px;padding:10px 15px;background:var(--forest);color:#fff;font-weight:600;cursor:pointer}.btn:hover{background:var(--forest2)}.btn.secondary{background:#edf2ed;color:var(--forest)}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:600}td{color:var(--ink)}.status{display:inline-block;border-radius:20px;padding:4px 9px;background:#edf2ed;color:var(--forest);font-size:10px}.room-list{display:grid;gap:10px}.room{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;background:#f7f8f4;border-radius:8px}.room b{font-size:12px}.room small{color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:7px;background:#6b9878}.dot.busy{background:#c58a53}.view{display:none}.view.active{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field label{font-size:11px;color:var(--muted);font-weight:600}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;background:#fff;color:var(--ink);font:inherit}.wide{grid-column:1/-1}.empty{padding:26px;text-align:center;color:var(--muted)}.toast{margin-top:12px;color:var(--forest);font-size:12px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.side{width:205px}}
+@media(max-width:620px){.shell{display:block}.side{width:100%;padding:14px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand h1{margin:0}.brand small{display:none}.brand-mark{width:34px;height:34px;flex:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.nav span{width:auto;margin-right:5px}.side-foot{display:none}main{padding:22px 15px}.cards{gap:9px}.card{padding:14px}.metric{font-size:24px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.user{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><div class="brand-mark">S</div><div><h1>Sampada Village</h1><small>Booking management</small></div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-view="dashboard"><span>⌂</span>Dashboard</button>
+    <button data-view="bookings"><span>▤</span>Bookings</button>
+    <button data-view="newbooking"><span>＋</span>New booking</button>
+    <button data-view="cottages"><span>⌂</span>Cottages</button>
+    <button data-view="payments"><span>₹</span>Payments</button>
+    <button data-view="daycation"><span>☼</span>Daycation</button>
+  </nav>
+  <div class="side-foot">Brijghat · Near the Ganges<br>Internal booking workspace</div>
+</aside>
+<main>
+  <header class="top"><div><div class="eyebrow">Sampada Village · Operations</div><h2 id="pageTitle">Good day. Welcome back.</h2><p>Manage stays, cottage availability and guest bookings.</p></div><div class="user" id="connection">Checking connection…</div></header>
+  <div class="notice" id="modeNotice">This page is a GitHub-hosted interface preview. For live guest data and secure booking actions, serve it through the authenticated Google Apps Script web app. GitHub Pages is public and must not be used to expose private booking records.</div>
+  <section class="view active" id="dashboard">
+    <div class="cards">
+      <div class="card"><div class="metric-label">Total bookings</div><div class="metric" id="mBookings">—</div><div class="metric-sub">From booking register</div></div>
+      <div class="card"><div class="metric-label">Confirmed</div><div class="metric" id="mConfirmed">—</div><div class="metric-sub">Confirmed reservations</div></div>
+      <div class="card"><div class="metric-label">Pending payments</div><div class="metric" id="mPending">—</div><div class="metric-sub">Outstanding balance</div></div>
+      <div class="card"><div class="metric-label">Cottages</div><div class="metric">05</div><div class="metric-sub">C01 to C05</div></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><div class="section-head"><h3>Recent bookings</h3><button class="btn secondary" onclick="showView('bookings')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Guest</th><th>Stay dates</th><th>Status</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">Connect the authenticated Apps Script backend to load bookings.</td></tr></tbody></table></div></div>
+      <div class="panel"><div class="section-head"><h3>Cottage overview</h3></div><div class="room-list" id="roomList"><div class="room"><div><b>C01 – C05</b><br><small>Five cottages configured</small></div><span class="status">Awaiting live data</span></div></div></div>
+    </div>
+  </section>
+  <section class="view" id="bookings"><div class="section-head"><h3>Booking register</h3><button class="btn" onclick="showView('newbooking')">＋ New booking</button></div><div class="panel table-wrap"><table><thead><tr><th>Booking ID</th><th>Guest</th><th>Check-in</th><th>Check-out</th><th>Cottage</th><th>Status</th></tr></thead><tbody id="bookingRows"><tr><td colspan="6" class="empty">Booking records will appear after secure backend connection.</td></tr></tbody></table></div></section>
+  <section class="view" id="newbooking"><div class="section-head"><h3>Create a booking</h3></div><div class="panel"><form id="bookingForm" class="form-grid">
+    <div class="field"><label for="guest">Guest name</label><input id="guest" required placeholder="Full name"></div>
+    <div class="field"><label for="phone">Mobile number</label><input id="phone" required inputmode="tel" placeholder="+91"></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="guest@example.com"></div>
+    <div class="field"><label for="cottage">Cottage</label><select id="cottage"><option value="C01">C01</option><option value="C02">C02</option><option value="C03">C03</option><option value="C04">C04</option><option value="C05">C05</option></select></div>
+    <div class="field"><label for="checkin">Check-in</label><input id="checkin" type="date" required></div>
+    <div class="field"><label for="checkout">Check-out</label><input id="checkout" type="date" required></div>
+    <div class="field"><label for="adults">Adults</label><input id="adults" type="number" min="1" value="2" required></div>
+    <div class="field"><label for="children">Children</label><input id="children" type="number" min="0" value="1"></div>
+    <div class="field wide"><label for="notes">Special requests / notes</label><textarea id="notes" rows="3" placeholder="Optional"></textarea></div>
+    <div class="wide"><button class="btn" type="submit">Continue</button><div class="toast" id="formMessage">A booking is not submitted until this page is connected to the authenticated Apps Script backend.</div></div>
+  </form></div></section>
+  <section class="view" id="cottages"><div class="section-head"><h3>Cottage inventory</h3></div><div class="panel"><div class="room-list" id="allRooms"></div></div></section>
+  <section class="view" id="payments"><div class="section-head"><h3>Payment register</h3></div><div class="panel empty">Payment records will be displayed after secure backend connection.</div></section>
+  <section class="view" id="daycation"><div class="section-head"><h3>Daycation</h3></div><div class="panel"><p>Daycation rate configured in the booking system: ₹999 + applicable GST per adult. Children are complimentary, subject to the property's confirmed policy.</p><p class="metric">₹999 <span style="font:12px system-ui;color:#77837b">per adult</span></p><p class="metric-sub">Live daycation registration will be enabled with the authenticated backend.</p></div></section>
+</main>
+</div>
+<script>
+const titles={dashboard:'Good day. Welcome back.',bookings:'Booking register',newbooking:'Create a new booking',cottages:'Cottage inventory',payments:'Payments',daycation:'Daycation management'};
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('pageTitle').textContent=titles[id]||'Sampada Village';}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+const cottages=['C01','C02','C03','C04','C05'];
+document.getElementById('allRooms').innerHTML=cottages.map(c=>'<div class="room"><div><b>'+c+'</b><br><small>Family cottage · capacity subject to property policy</small></div><span class="status">Availability via live calendar</span></div>').join('');
+const isAppsScript=!!(window.google&&google.script&&google.script.run);
+document.getElementById('connection').textContent=isAppsScript?'Apps Script interface':'GitHub preview mode';
+if(isAppsScript){
+ document.getElementById('modeNotice').textContent='Apps Script interface detected. Data requests will be sent to the server-side booking functions.';
+ google.script.run.withSuccessHandler(data=>{
+   if(!data)return;
+   const pick=(...keys)=>{for(const k of keys)if(data[k]!==undefined&&data[k]!==null)return data[k];return null};
+   const total=pick('totalBookings','bookings','total_bookings');if(total!==null)document.getElementById('mBookings').textContent=total;
+   const confirmed=pick('confirmedBookings','confirmed','confirmed_bookings');if(confirmed!==null)document.getElementById('mConfirmed').textContent=confirmed;
+   const pending=pick('pendingAmount','pendingPayments','pending_payments');if(pending!==null)document.getElementById('mPending').textContent=typeof pending==='number'?'₹'+pending.toLocaleString('en-IN'):pending;
+ }).withFailureHandler(err=>{document.getElementById('connection').textContent='Backend error';document.getElementById('modeNotice').textContent='Could not load dashboard: '+(err&&err.message?err.message:'Unknown error');}).getDashboard();
+}
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMessage').textContent=isAppsScript?'The form UI is ready, but the backend booking payload must be mapped and validated before submissions are enabled.':'Preview only: open the authenticated Apps Script deployment to connect booking actions.';});
+</script>
+</body>
+</html>
