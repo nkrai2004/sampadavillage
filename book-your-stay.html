@@ -32,6 +32,7 @@
 .menu-btn span:before{left:0;top:-7px}.menu-btn span:after{left:0;top:7px}
 @media(max-width:880px){.header-inner{gap:12px}.menu-btn{display:flex;z-index:610;flex:0 0 46px}.nav-links{position:fixed;inset:0 0 0 auto;width:min(88vw,380px);height:100vh;height:100dvh;padding:88px 28px 34px;overflow-y:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;background:rgba(15,31,23,.98);transform:translateX(105%);transition:transform .35s ease;box-shadow:-18px 0 50px rgba(0,0,0,.28)}.nav-links.open{transform:translateX(0)}.nav-links a{width:100%;min-height:46px;display:flex;align-items:center;font-size:1rem}.nav-links .nav-cta{justify-content:center;margin-top:8px}.nav-links .lang-toggle{align-self:flex-start;margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.nav-links{transition:none}}
+.availability-box{background:#f6f7f2;border:1px solid var(--line);border-radius:11px;padding:18px;margin:0 0 24px}.availability-box h3{font:normal 22px Georgia,serif;color:var(--green);margin:0 0 4px}.availability-box .sub{margin-bottom:14px}.availability-box .btn{margin:0;height:46px;padding:10px}.availability-result{margin-top:12px;border-radius:8px;padding:11px 13px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}.availability-result.ok{background:#edf5ed;border-color:#cfe0cf;color:#244c32}.availability-result.no{background:#fff3ee;border-color:#ead2c7;color:#85452d}.availability-result.error{background:#fff8e8;border-color:#eadbb5;color:#765b24}
 </style>
 </head>
 <body>
@@ -52,6 +53,14 @@
 <section class="hero"><div class="hero-inner"><div class="eyebrow">Brijghat · Near the Ganges</div><h1>Make room for a slower kind of life.</h1><p>Tell us when you would like to visit Sampada Village. Our team will help you plan your family stay.</p></div></section>
 <main class="wrap"><div class="layout">
 <section class="panel"><h2>Book your stay</h2><p class="sub">Share your preferred dates and guest details. Our team will contact you to confirm availability.</p>
+<div class="availability-box" aria-live="polite">
+<h3>Check cottage availability</h3><p class="sub">Check live cottage availability before submitting your enquiry.</p>
+<div class="fields">
+<div class="field"><label for="availabilityArrival">Check-in</label><input id="availabilityArrival" type="date" required></div>
+<div class="field"><label for="availabilityDeparture">Check-out</label><input id="availabilityDeparture" type="date" required></div>
+<div class="field"><label for="availabilityRooms">Cottages required</label><select id="availabilityRooms"><option value="1">1 cottage</option><option value="2">2 cottages</option><option value="3">3 cottages</option><option value="4">4 cottages</option><option value="5">5 cottages</option></select></div>
+<div class="field"><label>&nbsp;</label><button class="btn check-btn" id="checkAvailability" type="button">Check availability</button></div>
+</div><div id="availabilityResult" class="availability-result" role="status">Choose your dates to check availability.</div></div>
 <form id="stayForm"><div class="fields">
 <div class="field full"><label for="name">Full name *</label><input id="name" autocomplete="name" required placeholder="Your name"></div>
 <div class="field"><label for="mobile">Mobile number *</label><input id="mobile" type="tel" autocomplete="tel" required placeholder="+91"></div>
@@ -63,7 +72,7 @@
 <div class="field"><label for="rooms">Cottages required</label><select id="rooms"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 <div class="field"><label for="occasion">Purpose of visit</label><select id="occasion"><option>Family getaway</option><option>Couple stay</option><option>Friends / group</option><option>Celebration</option><option>Other</option></select></div>
 <div class="field full"><label for="message">Anything else we should know?</label><textarea id="message" rows="3" placeholder="Special requests, approximate arrival time, or questions"></textarea></div>
-</div><button class="btn" type="submit">Send booking enquiry on WhatsApp</button><p class="fine">This is a booking enquiry, not a confirmed reservation. Availability and final charges will be confirmed by our team.</p><div class="success" id="success">Opening WhatsApp with your enquiry. Please press Send in WhatsApp to share it with our team.</div></form>
+</div><button class="btn" type="submit">Send booking enquiry</button><p class="fine">Your enquiry will be saved to our booking sheet and emailed to info@sampadavillage.com. This is not a confirmed reservation.</p><div class="success" id="success">Opening WhatsApp with your enquiry. Please press Send in WhatsApp to share it with our team.</div></form>
 </section>
 <aside class="panel side"><h3>Your stay at Sampada</h3><div class="rate"><strong>₹4,500</strong><span>Per cottage, per night + applicable GST</span></div><div class="feature"><b>✓</b><span>Family stay: 2 adults and 1 child per cottage</span></div><div class="feature"><b>✓</b><span>All meals included in the family stay package</span></div><div class="feature"><b>✓</b><span>Five cottages at the property</span></div><div class="note">Rates shown are indicative. Final availability, applicable taxes, occupancy and booking terms will be confirmed by Sampada Village before reservation.</div><div class="rate"><strong>Daycation · ₹999</strong><span>Per adult + applicable GST · all meals. Children complimentary, subject to confirmation of the child policy.</span></div><p class="fine">Need help? Call or WhatsApp <a href="https://wa.me/918745863882">+91 87458 63882</a>.</p></aside>
 </div></main>
@@ -77,9 +86,39 @@
   <p class="pricing-footnote">Prices are exclusive of GST. Advance booking is recommended. All bookings are subject to availability. Please contact us to confirm dates, meal timings and package details. Complimentary child access for Daycation is subject to the property's child policy; please confirm the child's age while booking.</p>
 </section>\n<footer class="footer">© Sampada Village · Brijghat, Uttar Pradesh · A retreat by the Ganges</footer>
 <script>
-const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById('arrival').min=localDate;document.getElementById('departure').min=localDate;
-document.getElementById('arrival').addEventListener('change',()=>{const d=document.getElementById('arrival').value;document.getElementById('departure').min=d;if(document.getElementById('departure').value&&document.getElementById('departure').value<=d)document.getElementById('departure').value='';});
-document.getElementById('stayForm').addEventListener('submit',e=>{e.preventDefault();const arrival=document.getElementById('arrival').value,departure=document.getElementById('departure').value;if(departure<=arrival){alert('Check-out date must be after check-in date.');return;}const val=id=>document.getElementById(id).value;const msg=['SAMPADA VILLAGE — BOOKING ENQUIRY','Name: '+val('name'),'Mobile: '+val('mobile'),'Email: '+(val('email')||'Not provided'),'Check-in: '+arrival,'Check-out: '+departure,'Adults: '+val('adults'),'Children: '+val('children'),'Cottages: '+val('rooms'),'Purpose: '+val('occasion'),'Notes: '+(val('message')||'None'),'Please confirm cottage availability and final tariff.'].join('\n');document.getElementById('success').style.display='block';window.open('https://wa.me/918745863882?text='+encodeURIComponent(msg),'_blank','noopener');});
+// Deploy apps-script/Code.gs as a Web App, then paste its /exec URL below.
+const SAMPADA_API_URL='PASTE_YOUR_DEPLOYED_APPS_SCRIPT_EXEC_URL_HERE';
+const val=id=>document.getElementById(id).value;
+const resultBox=document.getElementById('availabilityResult');
+function configured(){return /^https:\/\/script\.google\.com\/macros\/s\/[^\s]+\/exec$/.test(SAMPADA_API_URL);}
+const now=new Date(),todayLocal=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+['arrival','departure','availabilityArrival','availabilityDeparture'].forEach(id=>document.getElementById(id).min=todayLocal);
+function syncToForm(){document.getElementById('arrival').value=val('availabilityArrival');document.getElementById('departure').value=val('availabilityDeparture');document.getElementById('rooms').value=val('availabilityRooms');}
+function syncFromForm(){document.getElementById('availabilityArrival').value=val('arrival');document.getElementById('availabilityDeparture').value=val('departure');document.getElementById('availabilityRooms').value=val('rooms');}
+document.getElementById('arrival').addEventListener('change',syncFromForm);
+document.getElementById('departure').addEventListener('change',syncFromForm);
+document.getElementById('rooms').addEventListener('change',syncFromForm);
+document.getElementById('availabilityArrival').addEventListener('change',()=>document.getElementById('availabilityDeparture').min=val('availabilityArrival'));
+function status(message,type){resultBox.textContent=message;resultBox.className='availability-result '+(type||'');}
+document.getElementById('checkAvailability').addEventListener('click',()=>{
+ const ci=val('availabilityArrival'),co=val('availabilityDeparture'),n=Number(val('availabilityRooms'));
+ if(!ci||!co||co<=ci){status('Please select valid check-in and check-out dates.','error');return;}
+ if(!configured()){status('Availability service setup is pending. The Apps Script Web App URL must be added by the site administrator.','error');return;}
+ syncToForm();status('Checking the live booking register…');
+ const cb='svAvail'+Date.now(),s=document.createElement('script');let finished=false;
+ const timer=setTimeout(()=>{if(!finished){finished=true;delete window[cb];s.remove();status('Availability service timed out. Please try again or contact us.','error');}},15000);
+ window[cb]=data=>{if(finished)return;finished=true;clearTimeout(timer);delete window[cb];s.remove();if(!data||!data.ok){status(data&&data.message?data.message:'Unable to check availability.','error');return;}status(data.available?data.availableCottages+' cottage(s) available for your selected dates. You can submit your enquiry.':'Only '+data.availableCottages+' cottage(s) available for these dates. Please change your selection.',data.available?'ok':'no');};
+ s.onerror=()=>{if(finished)return;finished=true;clearTimeout(timer);delete window[cb];s.remove();status('Could not connect to the availability service.','error');};
+ s.src=SAMPADA_API_URL+'?action=availability&checkIn='+encodeURIComponent(ci)+'&checkOut='+encodeURIComponent(co)+'&cottages='+n+'&callback='+cb;document.body.appendChild(s);
+});
+document.getElementById('stayForm').addEventListener('submit',async e=>{
+ e.preventDefault();const ci=val('arrival'),co=val('departure');
+ if(!ci||!co||co<=ci){alert('Check-out date must be after check-in date.');return;}
+ if(!configured()){status('The booking connection is not configured yet. Please contact Sampada Village.','error');return;}
+ const payload=new URLSearchParams({action:'enquiry',name:val('name'),mobile:val('mobile'),email:val('email'),checkIn:ci,checkOut:co,adults:val('adults'),children:val('children'),cottages:val('rooms'),purpose:val('occasion'),notes:val('message'),availability:resultBox.textContent});
+ try{await fetch(SAMPADA_API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:payload.toString()});document.getElementById('success').textContent='Your enquiry has been sent. Our team will contact you to confirm availability.';document.getElementById('success').style.display='block';}
+ catch(err){status('Submission failed. Please contact us using the WhatsApp link or phone number.','error');}
+});
 
 const menuButton=document.getElementById('menuBtn');
 const navigation=document.getElementById('navLinks');
