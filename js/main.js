@@ -153,22 +153,3 @@ document.addEventListener('DOMContentLoaded', function () {
   if (y) y.textContent = new Date().getFullYear();
 
 });
-
-
-/* Sampada Village TV: play selected library video in the single TV screen. */
-document.addEventListener('click', function (event) {
-  const thumb = event.target.closest('.sampada-tv-thumb');
-  if (!thumb) return;
-  const section = thumb.closest('.sampada-tv');
-  const player = section && section.querySelector('.sampada-tv-player');
-  if (!player) return;
-  const videoId = thumb.getAttribute('data-video-id');
-  if (!videoId) return;
-  section.querySelectorAll('.sampada-tv-thumb').forEach(function (item) {
-    const active = item === thumb;
-    item.classList.toggle('is-active', active);
-    item.setAttribute('aria-pressed', active ? 'true' : 'false');
-  });
-  player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0&modestbranding=1';
-  player.title = 'Sampada Village TV — ' + (thumb.getAttribute('data-video-title') || 'selected video');
-});
